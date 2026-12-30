@@ -1,0 +1,18 @@
+---
+layout: null
+---
+{% assign files = site.static_files | concat: site.pages | sort: "path" %}
+[
+  {% assign first = true %}
+  {% for file in files %}
+    {% assign path = file.path %}
+    {% assign prefix = path | slice: 0 %}
+    {% if prefix == "/" %}{% assign path = path | remove_first: "/" %}{% endif %}
+    {% assign parts = path | split: "/" %}
+    {% if parts.size == 2 and parts.last == "index.html" and parts.first != "popup" %}
+      {% unless first %},{% endunless %}
+      {{ parts.first | jsonify }}
+      {% assign first = false %}
+    {% endif %}
+  {% endfor %}
+]
